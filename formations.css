@@ -51,7 +51,7 @@
 .cat-management { background: linear-gradient(120deg, var(--marine), var(--bleu)); }
 .cat-dialogue { background: linear-gradient(120deg, #12659B, #1F86C7); }
 .cat-collectivites { background: linear-gradient(120deg, #33405E, #4A5878); }
-.anim-prevention { animation: tourne 6s ease-in-out infinite; }
+.anim-prevention { animation: alerte 3s ease-in-out infinite; }
 .anim-management { animation: respire 4s ease-in-out infinite; }
 .anim-dialogue { animation: balance 3s ease-in-out infinite; }
 .anim-collectivites { animation: respire 5s ease-in-out infinite; }
