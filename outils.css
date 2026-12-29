@@ -1,0 +1,34 @@
+/* Page Outils numériques */
+.grille-outils { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.outil { background: #fff; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 28px; position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+.outil:hover { transform: translateY(-6px); box-shadow: var(--ombre); }
+.outil::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--rouge), var(--marine)); transform: scaleX(0); transform-origin: left; transition: transform .8s ease .3s; }
+.outil.visible::after { transform: scaleX(1); }
+.outil-haut { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.outil-ico { width: 60px; height: 60px; border-radius: 16px; background: var(--marine); color: #fff; font-size: 1.7rem; display: flex; align-items: center; justify-content: center; }
+.outil-dae .outil-ico { background: var(--rouge); animation: pouls 1.6s ease-in-out infinite; }
+.outil-geodae .outil-ico { background: var(--vert); animation: echange 3s ease-in-out infinite; }
+.outil-reservation .outil-ico { animation: page 4s ease-in-out infinite; }
+.outil-duerp .outil-ico { background: var(--bleu); animation: page 4s ease-in-out 1s infinite; }
+@keyframes pouls { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.15); } 24% { transform: scale(1); } 36% { transform: scale(1.1); } }
+@keyframes echange { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes page { 0%, 80%, 100% { transform: rotate(0); } 88% { transform: rotate(-6deg); } }
+.statut { font-family: var(--titre); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: .82rem; padding: 4px 12px; border-radius: 20px; background: #FFF3DC; color: #9C6B00; position: relative; padding-left: 24px; }
+.statut::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--jaune); animation: clignote 1.8s ease-in-out infinite; }
+@keyframes clignote { 50% { opacity: .3; } }
+.outil h3 { color: var(--nuit); font-size: 1.4rem; }
+.outil-acc { color: var(--rouge); font-weight: 600; margin: 4px 0 14px; }
+.outil-pts { list-style: none; display: grid; gap: 8px; margin-bottom: 16px; }
+.outil-pts li { padding-left: 26px; position: relative; color: var(--texte); font-size: .96rem; }
+.outil-pts li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--clair); color: var(--vert); font-weight: 700; font-size: .75rem; display: flex; align-items: center; justify-content: center; }
+.outil-pub { font-size: .9rem; color: var(--gris); border-top: 1px dashed var(--bord); padding-top: 12px; }
+
+.etapes-flux { list-style: none; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.etapes-flux li:not(.fleche) { background: #fff; border-radius: var(--rayon); padding: 22px 26px; text-align: center; min-width: 210px; box-shadow: 0 4px 14px rgba(20,38,74,.06); }
+.etapes-flux strong { display: block; color: var(--nuit); margin-top: 8px; }
+.etapes-flux small { color: var(--gris); }
+.flux-ico { display: inline-flex; width: 52px; height: 52px; border-radius: 50%; background: var(--rouge); color: #fff; font-size: 1.4rem; align-items: center; justify-content: center; }
+.fleche { width: 70px; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--marine) 0 10px, transparent 10px 18px); background-size: 36px 4px; animation: defile 1s linear infinite; position: relative; }
+.fleche::after { content: ""; position: absolute; right: -4px; top: -5px; border: 7px solid transparent; border-left-color: var(--marine); }
+@keyframes defile { from { background-position: 0 0; } to { background-position: 36px 0; } }
+@media (max-width: 860px) { .grille-outils { grid-template-columns: 1fr; } .etapes-flux { flex-direction: column; } .fleche { width: 4px; height: 40px; background: repeating-linear-gradient(180deg, var(--marine) 0 10px, transparent 10px 18px); animation: none; } .fleche::after { right: -5px; top: auto; bottom: -10px; border-left-color: transparent; border-top-color: var(--marine); } }

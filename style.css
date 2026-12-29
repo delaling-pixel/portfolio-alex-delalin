@@ -1,0 +1,169 @@
+/* =========================================================
+   Objectif Prévention 97.1 — Styles communs à toutes les pages
+   (en-tête, menu, pied de page, boutons, animations)
+   ========================================================= */
+:root {
+  /* Palette reprise du site objectifprevention971.fr */
+  --marine: #13296B;
+  --marine-fonce: #0B1A47;
+  --nuit: #0E1A3D;
+  --bleu: #1D3E9E;
+  --rouge: #E1251B;
+  --rouge-fonce: #B81D15;
+  --jaune: #F5A623;
+  --vert: #1F8A4C;          /* vert « sécurité » (issues de secours) */
+  --clair: #F5F8FD;
+  --texte: #3A4562;
+  --gris: #5B6787;
+  --bord: #DCE3F0;
+  --titre: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --rayon: 14px;
+  --ombre: 0 10px 30px rgba(20, 38, 74, .10);
+  --max: 1140px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Barlow, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-size: 17px; color: var(--texte); line-height: 1.65; background: #fff; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 800; text-transform: uppercase; letter-spacing: .3px; }
+h3 { font-weight: 700; letter-spacing: .2px; }
+.btn { font-family: Barlow, sans-serif; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.conteneur { width: min(var(--max), 92%); margin: 0 auto; }
+
+/* ---------- En-tête ---------- */
+.entete { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); transition: box-shadow .3s; }
+.entete.defile { box-shadow: 0 4px 18px rgba(20,38,74,.08); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.nav .logo img { height: 52px; width: auto; }
+.menu { display: flex; gap: 2px; list-style: none; }
+.menu a { display: block; padding: 8px 9px; border-radius: 8px; text-decoration: none; font-weight: 600; color: var(--marine); position: relative; transition: color .2s; }
+.menu a::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 4px; height: 2px; background: var(--rouge); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.menu a:hover::after, .menu a.actif::after { transform: scaleX(1); }
+.menu a.actif { color: var(--rouge); }
+.menu .btn-menu { background: var(--rouge); color: #fff; margin-left: 6px; }
+.menu .btn-menu::after { display: none; }
+.menu .btn-menu.actif { color: #fff; background: var(--rouge-fonce); }
+.menu .btn-menu:hover { background: var(--rouge-fonce); }
+.burger { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; position: relative; }
+.burger span, .burger span::before, .burger span::after { position: absolute; left: 10px; width: 24px; height: 2px; background: var(--marine); transition: .3s; content: ""; }
+.burger span { top: 21px; }
+.burger span::before { top: -7px; left: 0; }
+.burger span::after { top: 7px; left: 0; }
+.burger.ouvert span { background: transparent; }
+.burger.ouvert span::before { top: 0; transform: rotate(45deg); }
+.burger.ouvert span::after { top: 0; transform: rotate(-45deg); }
+
+/* ---------- Bandeau de titre (pages intérieures) ---------- */
+.bandeau { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--marine-fonce), var(--marine) 55%, var(--bleu)); color: #fff; padding: 70px 0 84px; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+.bandeau::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: linear-gradient(to top right, var(--rouge) 0 2px, transparent 3px) bottom / 100% 14% no-repeat; z-index: 2; pointer-events: none; }
+.bandeau::after { content: ""; position: absolute; inset: auto -10% -60% auto; width: 420px; height: 420px; border-radius: 50%; border: 60px solid rgba(255,255,255,.05); }
+.bandeau .fil { font-size: .9rem; opacity: .8; margin-bottom: 10px; }
+.bandeau .fil a { text-decoration: none; }
+.bandeau .fil a:hover { text-decoration: underline; }
+.bandeau h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; }
+.bandeau p { max-width: 680px; margin-top: 12px; opacity: .92; font-size: 1.08rem; }
+
+/* ---------- Sections et titres ---------- */
+section { padding: 84px 0; }
+.fond-clair { background: var(--clair); }
+.titre { text-align: center; max-width: 720px; margin: 0 auto 50px; }
+.titre .sur { display: inline-block; background: var(--rouge); color: #fff; font-family: var(--titre); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: .9rem; padding: 3px 12px; border-radius: 4px; }
+.titre h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); color: var(--marine); line-height: 1.25; margin-top: 6px; }
+.titre p { color: var(--gris); margin-top: 12px; }
+
+/* ---------- Boutons ---------- */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 40px; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 1rem; transition: transform .2s, background .2s, color .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-rouge { background: var(--rouge); color: #fff; box-shadow: 0 8px 20px rgba(225,37,27,.25); }
+.btn-rouge:hover { background: var(--rouge-fonce); }
+.btn-blanc { border-color: #fff; color: #fff; }
+.btn-blanc:hover { background: #fff; color: var(--marine); }
+.btn-marine { background: var(--marine); color: #fff; }
+.btn-marine:hover { background: var(--bleu); }
+
+/* ---------- Appel à l'action (bas de page) ---------- */
+.cta { background: linear-gradient(120deg, var(--rouge), #E0393E); color: #fff; text-align: center; padding: 64px 0; }
+.cta h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.cta p { margin: 10px auto 26px; max-width: 600px; opacity: .95; }
+
+/* ---------- Pied de page ---------- */
+.pied { background: var(--marine-fonce); color: #D6DEEA; padding: 56px 0 24px; font-size: .93rem; }
+.pied-grille { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+.pied .logo-pied { background: #fff; border-radius: 10px; padding: 8px 12px; display: inline-block; margin-bottom: 14px; }
+.pied .logo-pied img { height: 44px; width: auto; }
+.pied h3 { color: #fff; font-size: 1rem; margin-bottom: 14px; }
+.pied ul { list-style: none; }
+.pied li { margin-bottom: 8px; }
+.pied a { text-decoration: none; }
+.pied a:hover { color: #fff; text-decoration: underline; }
+.pied .devise { font-style: italic; color: #fff; }
+.pied-bas { border-top: 1px solid rgba(255,255,255,.12); margin-top: 36px; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .85rem; opacity: .8; }
+
+/* ---------- Animations d'apparition au défilement ---------- */
+.js .apparait { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.js .apparait.visible { opacity: 1; transform: none; }
+.delai-1 { transition-delay: .1s; } .delai-2 { transition-delay: .2s; } .delai-3 { transition-delay: .3s; } .delai-4 { transition-delay: .4s; }
+
+
+/* ---------- Lien d'évitement (accessibilité clavier) ---------- */
+.evitement { position: absolute; left: -999px; top: 8px; z-index: 200; background: var(--marine); color: #fff; padding: 10px 16px; border-radius: 8px; }
+.evitement:focus { left: 8px; }
+:focus-visible { outline: 3px solid #F2A900; outline-offset: 2px; }
+
+.btn-contour-marine { border-color: var(--marine); color: var(--marine); }
+.btn-contour-marine:hover { background: var(--marine); color: #fff; }
+.liens-profil { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* ---------- Animations métier des bandeaux (toutes les pages) ---------- */
+.bandeau .conteneur { position: relative; z-index: 2; }
+.bandeau h1, .bandeau p, .bandeau .fil { animation: entree .8s ease both; }
+.bandeau p { animation-delay: .15s; }
+@keyframes entree { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.deco { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.picto { position: absolute; width: 34px; height: 34px; fill: rgba(255,255,255,.07); animation: derive 18s ease-in-out infinite; }
+.p0 { left: 52%; top: 18%; width: 46px; height: 46px; }
+.p1 { left: 64%; top: 62%; animation-delay: -3s; fill: rgba(255,140,120,.10); }
+.p2 { left: 74%; top: 22%; width: 60px; height: 60px; animation-delay: -6s; }
+.p3 { left: 84%; top: 58%; animation-delay: -9s; fill: rgba(255,140,140,.10); }
+.p4 { left: 92%; top: 14%; animation-delay: -12s; }
+.p5 { left: 58%; top: 78%; width: 26px; height: 26px; animation-delay: -4s; }
+.p6 { left: 70%; top: 40%; width: 24px; height: 24px; animation-delay: -8s; }
+.p7 { left: 80%; top: 84%; width: 40px; height: 40px; animation-delay: -14s; }
+.p8 { left: 88%; top: 38%; width: 28px; height: 28px; animation-delay: -2s; }
+.p9 { left: 96%; top: 72%; animation-delay: -10s; }
+@keyframes derive { 0%, 100% { transform: translate(0, 0) rotate(0); } 33% { transform: translate(-14px, -18px) rotate(8deg); } 66% { transform: translate(10px, -6px) rotate(-6deg); } }
+.ecg-bandeau { position: absolute; left: 0; right: 0; bottom: 10px; width: 100%; height: 50px; z-index: 1; }
+.ecg-bandeau path { fill: none; stroke: rgba(255,130,130,.45); stroke-width: 2; stroke-dasharray: 800; stroke-dashoffset: 800; animation: ecg 5s linear infinite; }
+@keyframes ecg { 0% { stroke-dashoffset: 800; opacity: 1; } 65% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (max-width: 700px) { .picto { display: none; } .p2, .p4, .p7 { display: block; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .burger { display: block; }
+  .menu { position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; background: #fff; padding: 12px 4% 20px; border-bottom: 1px solid var(--bord); box-shadow: 0 12px 20px rgba(20,38,74,.08); display: none; }
+  .menu.ouvert { display: flex; animation: deroule .3s ease; }
+  .menu .btn-menu { margin: 8px 0 0; text-align: center; }
+  .pied-grille { grid-template-columns: 1fr; gap: 28px; }
+}
+@keyframes deroule { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+/* Respect du réglage « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .apparait { opacity: 1; transform: none; }
+}
+
+/* Liens vers le site objectifprevention971.fr */
+.lien-site { display: inline-block; margin-top: 10px; color: var(--rouge); font-weight: 700; font-size: .9rem; text-decoration: none; }
+.lien-site:hover { text-decoration: underline; }
+.texte-legal a { color: var(--rouge); }
+
+/* Mention « Portfolio » à côté du logo */
+.nav .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-port { display: flex; flex-direction: column; line-height: 1.1; padding-left: 12px; border-left: 2px solid var(--bord); }
+.logo-port strong { font-family: var(--titre); font-size: 1.05rem; text-transform: uppercase; color: var(--nuit); letter-spacing: .3px; }
+.logo-port small { font-family: var(--titre); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--rouge); }
+@media (max-width: 1280px) and (min-width: 1181px) { .logo-port { display: none; } }
+@media (max-width: 420px) { .logo-port strong { font-size: .9rem; } .nav .logo img { height: 42px; } }

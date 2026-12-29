@@ -1,0 +1,67 @@
+/* =========================================================
+   Effets visuels communs à toutes les pages (avec effets.js)
+   Pour tout désactiver : retirer effets.css et effets.js des pages.
+   ========================================================= */
+@view-transition { navigation: auto; }            /* fondu entre deux pages */
+main { overflow-x: clip; }
+
+/* Barre de lecture en haut de page */
+.progression { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 150; background: linear-gradient(90deg, var(--rouge), var(--jaune)); transform: scaleX(var(--lu, 0)); transform-origin: left; pointer-events: none; }
+
+/* Retour en haut */
+.retour-haut { position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--marine); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 8px 22px rgba(11,26,71,.35); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .3s, transform .3s, visibility .3s, background .2s; }
+.retour-haut.montre { opacity: 1; visibility: visible; transform: none; }
+.retour-haut:hover { background: var(--rouge); transform: translateY(-4px); }
+
+/* Sens d'arrivée des blocs */
+.js .apparait.par-gauche:not(.visible) { transform: translateX(-46px); }
+.js .apparait.par-droite:not(.visible) { transform: translateX(46px); }
+.js .apparait.par-zoom:not(.visible) { transform: scale(.9); }
+
+/* Titres : les mots montent l'un après l'autre */
+.mot { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(3deg); }
+.visible .mot, .bandeau .mot { animation: mot .55s cubic-bezier(.2,.8,.3,1.2) calc(var(--i) * 70ms + .1s) forwards; }
+@keyframes mot { to { opacity: 1; transform: none; } }
+.titre h2::after { content: ""; display: block; width: 74px; height: 4px; border-radius: 2px; margin: 14px auto 0; background: linear-gradient(90deg, var(--rouge), var(--jaune)); }
+.js .titre h2::after { transform: scaleX(0); transition: transform .7s ease .5s; }
+.js .titre.visible h2::after, .js .visible .titre h2::after { transform: none; }
+
+/* Accueil : l'encadré se déroule, le bouclier suit la souris */
+.js .hero h1 .encadre { animation: deroule-encadre .8s cubic-bezier(.7,0,.2,1) .7s both; }
+@keyframes deroule-encadre { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -10px -10px 0); } }
+.hero-visuel { transform: translate(calc(var(--mx, 0) * 22px), calc(var(--my, 0) * 16px)); transition: transform .35s ease-out; }
+.hero .deco, .bandeau .deco { transform: translate(calc(var(--mx, 0) * -26px), calc(var(--my, 0) * -18px)); transition: transform .5s ease-out; }
+
+/* Boutons : reflet au survol */
+.btn { position: relative; overflow: hidden; }
+.btn::before { content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-20deg); pointer-events: none; }
+.btn:hover::before { left: 130%; transition: left .6s ease; }
+.btn:active { transform: scale(.96); }
+
+/* Bandeau rouge « Un projet de formation » : dégradé qui se déplace doucement */
+.cta { background: linear-gradient(120deg, var(--rouge-fonce), var(--rouge), #F0524A, var(--rouge), var(--rouge-fonce)); background-size: 300% 100%; animation: vague 14s ease-in-out infinite; }
+@keyframes vague { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+
+/* Cartes : légère inclinaison + lueur qui suit la souris */
+.incline { position: relative; }
+.halo { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(245,166,35,.20), transparent 70%); }
+@media (hover: hover) {
+  .js .incline:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); box-shadow: var(--ombre); }
+  .incline:hover .halo { opacity: 1; }
+  .chiffre strong { transition: transform .3s; }
+  .chiffre:hover strong { transform: scale(1.12); }
+  .liste-atouts li, .etape-texte { transition: transform .3s, box-shadow .3s; }
+  .liste-atouts li:hover, .etape:hover .etape-texte { transform: translateX(8px); }
+}
+
+/* Filtre des formations : les cartes reviennent en cascade */
+.formation.entre { animation: carte-entre .45s ease calc(var(--n, 0) * 45ms) both; }
+@keyframes carte-entre { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .mot { opacity: 1; transform: none; }
+  .js .titre h2::after { transform: none; }
+  .js .apparait.par-gauche:not(.visible), .js .apparait.par-droite:not(.visible), .js .apparait.par-zoom:not(.visible) { transform: none; }
+}
+@media print { .progression, .retour-haut { display: none; } .js .apparait, .mot { opacity: 1; transform: none; } }

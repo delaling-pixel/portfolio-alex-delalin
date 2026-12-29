@@ -1,0 +1,39 @@
+/* Page Contact */
+.contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: 44px; align-items: start; }
+.contact h2 { color: var(--marine); margin-bottom: 20px; font-size: 1.5rem; }
+.coordonnees ul { list-style: none; }
+.coordonnees li { display: flex; gap: 14px; margin-bottom: 18px; }
+.pic { flex-shrink: 0; width: 46px; height: 46px; border-radius: 12px; background: var(--marine); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; transition: background .3s, transform .3s; }
+.coordonnees li:hover .pic { background: var(--rouge); transform: rotate(-8deg); }
+.coordonnees small { display: block; color: var(--gris); font-size: .82rem; }
+.coordonnees a { text-decoration: none; font-weight: 600; color: var(--marine); }
+.coordonnees a:hover { color: var(--rouge); }
+.carte-map { margin-top: 10px; border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--bord); height: 240px; }
+.carte-map iframe { width: 100%; height: 100%; border: 0; }
+
+.bloc-devis { background: linear-gradient(150deg, var(--marine-fonce), var(--marine) 60%, var(--bleu)); color: #fff; border-radius: 20px; padding: 36px; position: relative; overflow: hidden; }
+.bloc-devis::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; border: 40px solid rgba(255,255,255,.05); }
+.bloc-devis h2 { color: #fff; font-size: 2rem; margin: 10px 0 12px; }
+.bloc-devis > p { opacity: .92; }
+.sur-devis { display: inline-block; background: var(--rouge); font-family: var(--titre); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 3px 12px; border-radius: 4px; }
+.etapes-devis { list-style: none; margin: 24px 0; display: grid; gap: 14px; }
+.etapes-devis li { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.etapes-devis span { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--rouge); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.bloc-devis.visible .etapes-devis li { animation: entree-etape .5s ease both; }
+.bloc-devis.visible .etapes-devis li:nth-child(2) { animation-delay: .15s; }
+.bloc-devis.visible .etapes-devis li:nth-child(3) { animation-delay: .3s; }
+@keyframes entree-etape { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+.boutons-devis { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+.bloc-devis .btn-contour-marine { border-color: #fff; color: #fff; }
+.bloc-devis .btn-contour-marine:hover { background: #fff; color: var(--marine); }
+.bloc-devis .btn-rouge { position: relative; overflow: hidden; }
+.bloc-devis .btn-rouge::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); animation: reflet 4s ease-in-out infinite; }
+.bloc-devis .note { font-size: .88rem; opacity: .8; margin-top: 18px; }
+@media (max-width: 960px) { .contact { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .bloc-devis { padding: 24px; } }
+
+/* Anneau d'appel autour du téléphone */
+.coordonnees li:nth-child(2) .pic { position: relative; }
+.coordonnees li:nth-child(2) .pic::after { content: ""; position: absolute; inset: -4px; border-radius: 14px; border: 2px solid var(--rouge); animation: appel 2.4s ease-out infinite; }
+@keyframes appel { from { opacity: .8; transform: scale(.9); } to { opacity: 0; transform: scale(1.35); } }
+@keyframes reflet { 0%, 70% { left: -60%; } 100% { left: 130%; } }

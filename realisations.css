@@ -1,0 +1,22 @@
+/* Page Réalisations */
+.grille-real { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px; }
+.realisation { position: relative; background: #fff; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 28px 26px; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+.realisation::before { content: ""; position: absolute; top: 0; left: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--rouge), var(--marine)); transform: scaleX(0); transform-origin: left; transition: transform .8s ease .2s; }
+.realisation.visible::before { transform: scaleX(1); }
+.realisation:hover { transform: translateY(-6px); box-shadow: var(--ombre); }
+.real-ico { width: 54px; height: 54px; border-radius: 14px; background: var(--marine); color: #fff; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; transition: transform .4s, background .3s; }
+.realisation:hover .real-ico { transform: rotate(-8deg) scale(1.08); background: var(--rouge); }
+.real-type { color: var(--rouge); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.realisation h3 { color: var(--marine); font-size: 1.2rem; margin: 4px 0 14px; }
+.realisation dt { font-weight: 700; color: var(--marine); font-size: .88rem; margin-top: 10px; }
+.realisation dd { color: var(--gris); font-size: .94rem; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tags li { background: var(--clair); color: var(--marine); font-size: .8rem; font-weight: 600; padding: 4px 11px; border-radius: 20px; }
+
+.secteurs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.secteur { background: #fff; border-radius: var(--rayon); padding: 22px 16px; text-align: center; font-weight: 600; color: var(--marine); box-shadow: 0 4px 14px rgba(20,38,74,.06); transition: transform .3s; }
+.secteur span { display: block; font-size: 2rem; margin-bottom: 8px; transition: transform .4s; }
+.secteur:hover { transform: translateY(-4px); }
+.secteur:hover span { transform: scale(1.2); }
+@media (max-width: 960px) { .secteurs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .grille-real { grid-template-columns: 1fr; } }

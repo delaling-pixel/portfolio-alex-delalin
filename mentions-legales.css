@@ -1,0 +1,5 @@
+/* Page Mentions légales */
+.texte-legal { max-width: 820px; }
+.texte-legal h2 { color: var(--marine); font-size: 1.3rem; margin: 28px 0 10px; }
+.texte-legal h2:first-child { margin-top: 0; }
+.texte-legal p { color: var(--gris); margin-bottom: 10px; }
